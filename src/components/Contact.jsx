@@ -1,16 +1,23 @@
 import { useState } from 'react'
+import { EMAIL } from '../data/contacts'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [sent, setSent] = useState(false)
 
   const handleChange = e => {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
+    setSent(false)
   }
 
+  // There is no backend: the message is handed to the visitor's email app.
   const handleSubmit = e => {
     e.preventDefault()
-    alert(`Message sent!\n\nName: ${form.name}\nEmail: ${form.email}\nMessage: ${form.message}`)
-    setForm({ name: '', email: '', message: '' })
+    const subject = `Portfolio message from ${form.name.trim()}`
+    const body = `${form.message.trim()}\n\n${form.name.trim()} <${form.email.trim()}>`
+    window.location.href =
+      `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    setSent(true)
   }
 
   return (
@@ -30,7 +37,9 @@ export default function Contact() {
           <div className="space-y-6 text-slate-700 dark:text-slate-300">
             <div className="flex items-center gap-4">
               <i className="fa-regular fa-envelope text-blue-500 text-2xl w-8 text-center"></i>
-              <span>iilhomjonov777@gmail.com</span>
+              <a href={`mailto:${EMAIL}`} className="hover:text-blue-500 transition-colors">
+                {EMAIL}
+              </a>
             </div>
             <div className="flex items-center gap-4">
               <i className="fa-solid fa-location-dot text-red-500 text-2xl w-8 text-center"></i>
@@ -38,7 +47,14 @@ export default function Contact() {
             </div>
             <div className="flex items-center gap-4">
               <i className="fa-brands fa-github text-slate-800 dark:text-slate-200 text-2xl w-8 text-center"></i>
-              <span>GitHub: iqbolshoh</span>
+              <a
+                href="https://github.com/iqbolshoh"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-blue-500 transition-colors"
+              >
+                GitHub: iqbolshoh
+              </a>
             </div>
           </div>
 
@@ -76,6 +92,11 @@ export default function Contact() {
             >
               Send Message
             </button>
+            {sent && (
+              <p role="status" className="text-sm text-emerald-600 dark:text-emerald-400">
+                Your email app should open with the message ready. Press Send there to deliver it.
+              </p>
+            )}
           </form>
         </div>
       </div>

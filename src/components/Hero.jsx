@@ -1,3 +1,5 @@
+import { socialLinks } from '../data/contacts'
+
 export default function Hero() {
   return (
     <section
@@ -32,34 +34,25 @@ export default function Hero() {
                 View Projects
               </a>
               <a
-                href="#"
+                href="#contact"
                 className="px-6 py-3.5 border-2 border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200 font-semibold rounded-xl hover:border-slate-900 dark:hover:border-white transition-all"
               >
-                Download CV
+                Hire Me
               </a>
             </div>
             <div className="flex items-center space-x-5 pt-6">
-              <a
-                href="#"
-                className="text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors"
-                aria-label="GitHub"
-              >
-                <i className="fa-brands fa-github text-2xl"></i>
-              </a>
-              <a
-                href="#"
-                className="text-slate-500 hover:text-blue-500 transition-colors"
-                aria-label="Telegram"
-              >
-                <i className="fa-brands fa-telegram text-2xl"></i>
-              </a>
-              <a
-                href="#"
-                className="text-slate-500 hover:text-blue-700 transition-colors"
-                aria-label="LinkedIn"
-              >
-                <i className="fa-brands fa-linkedin text-2xl"></i>
-              </a>
+              {socialLinks.map(link => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors"
+                  aria-label={link.label}
+                >
+                  <i className={`${link.icon} text-2xl`}></i>
+                </a>
+              ))}
             </div>
           </div>
 
