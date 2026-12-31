@@ -1,3 +1,5 @@
+import { EMAIL, socialLinks } from '../data/contacts'
+
 const navLinks = [
   { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
@@ -28,27 +30,18 @@ export default function Footer() {
               Transforming ideas into elegant, user-friendly digital solutions.
             </p>
             <div className="flex items-center space-x-4 pt-2">
-              <a
-                href="#"
-                className="flex items-center justify-center h-10 w-10 bg-slate-800 rounded-lg hover:bg-slate-700 hover:text-white transition-all"
-                aria-label="GitHub"
-              >
-                <i className="fa-brands fa-github text-xl"></i>
-              </a>
-              <a
-                href="#"
-                className="flex items-center justify-center h-10 w-10 bg-slate-800 rounded-lg hover:bg-slate-700 hover:text-blue-400 transition-all"
-                aria-label="Telegram"
-              >
-                <i className="fa-brands fa-telegram text-xl"></i>
-              </a>
-              <a
-                href="#"
-                className="flex items-center justify-center h-10 w-10 bg-slate-800 rounded-lg hover:bg-slate-700 hover:text-blue-500 transition-all"
-                aria-label="LinkedIn"
-              >
-                <i className="fa-brands fa-linkedin-in text-xl"></i>
-              </a>
+              {socialLinks.map(link => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center h-10 w-10 bg-slate-800 rounded-lg hover:bg-slate-700 hover:text-white transition-all"
+                  aria-label={link.label}
+                >
+                  <i className={`${link.icon} text-xl`}></i>
+                </a>
+              ))}
             </div>
           </div>
 
@@ -77,9 +70,12 @@ export default function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <i className="fa-regular fa-envelope text-blue-400 mt-1"></i>
-                <span className="text-slate-400 text-sm">
-                  iilhomjonov777@gmail.com
-                </span>
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="footer-link text-slate-400 hover:text-white transition-colors text-sm"
+                >
+                  {EMAIL}
+                </a>
               </li>
               <li className="flex items-start gap-3">
                 <i className="fa-solid fa-location-dot text-blue-400 mt-1"></i>

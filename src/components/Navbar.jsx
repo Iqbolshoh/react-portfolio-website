@@ -56,6 +56,7 @@ export default function Navbar({ darkMode, toggleDarkMode }) {
             <button
               onClick={toggleDarkMode}
               className="p-2.5 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800"
+              aria-label="Toggle dark mode"
             >
               {darkMode ? (
                 <i className="fa-solid fa-sun w-5 h-5 flex text-yellow-400 text-lg items-center justify-center"></i>
@@ -66,8 +67,10 @@ export default function Navbar({ darkMode, toggleDarkMode }) {
             <button
               onClick={() => setMobileMenuOpen(prev => !prev)}
               className="p-2.5 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
             >
-              <i className="fa-solid fa-bars text-xl"></i>
+              <i className={`fa-solid ${mobileMenuOpen ? 'fa-xmark' : 'fa-bars'} text-xl`}></i>
             </button>
           </div>
         </div>
